@@ -1,56 +1,78 @@
-# Welcome to your Expo app 👋
+# Design System (React Native)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Design system personnel pour React Native, basé sur **[gluestack-ui](https://gluestack.io/)** (v3 CLI / composants copiés dans le repo) + **[NativeWind](https://www.nativewind.dev/)** (Tailwind CSS pour RN), sur **Expo**.
 
-## Get started
+Le modèle « copy-paste » de gluestack place le code des composants directement dans le projet (`src/components/ui/`) : on **possède et customise** chaque composant et chaque token.
 
-1. Install dependencies
+## Stack
 
-   ```bash
-   npm install
-   ```
+- **Expo** (SDK 56) + **expo-router** (routing par fichiers, racine `src/app/`)
+- **gluestack-ui** (`@gluestack-ui/core`) — composants dans `src/components/ui/`
+- **NativeWind 4** + **Tailwind CSS 3** — styling par classes utilitaires
+- **TypeScript**
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Démarrer
 
 ```bash
-npm run reset-project
+npm install
+npx expo start          # puis 'w' pour le web, ou scanner le QR avec Expo Go
+npx expo start --web    # ouvre directement le web
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+> Pré-requis natifs : iOS (Xcode) / Android (Android Studio) ne sont pas nécessaires pour le web ou Expo Go. Pour des builds natifs, installer les SDK correspondants.
 
-### Other setup steps
+## Structure
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```
+src/
+  app/                      # écrans (expo-router)
+    _layout.tsx             # monte <GluestackUIProvider> + <Stack>
+    index.tsx               # vitrine du design system (showcase)
+  components/ui/            # composants gluestack (Box, Button, Card, …)
+    gluestack-ui-provider/
+      config.ts             # ← TOKENS COULEUR (light/dark) : cœur du DS
+  design-system/
+    tokens.ts               # tokens typés (brand, spacing, radii, typo)
+  global.css                # directives Tailwind + variables de police
+tailwind.config.js          # mapping tokens → classes Tailwind (couleurs, etc.)
+```
 
-## Learn more
+## Tokens de marque
 
-To learn more about developing your project with Expo, look at the following resources:
+- **Couleurs** : définies comme variables CSS dans
+  `src/components/ui/gluestack-ui-provider/config.ts` (deux blocs `light` / `dark`).
+  Brand actuel : **Rose / Corail** (`primary`). En mode `dark`, l'échelle `primary`
+  est inversée (0 = plus foncé → 950 = plus clair), comme la convention gluestack.
+  Pour rebrander : modifier les triplets RGB `--color-primary-*`.
+- **Mapping Tailwind** : `tailwind.config.js` expose chaque rôle en classes
+  (`bg-primary-500`, `text-typography-700`, …). Le `safelist` autorise les
+  classes générées dynamiquement.
+- **Tokens typés** : `src/design-system/tokens.ts` (rôles de couleur, palette
+  brand en hex, `spacing`, `radii`, `fontSize`, `fontWeight`) pour un usage
+  hors-Tailwind et comme documentation.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Rôles de couleur disponibles : `primary`, `secondary`, `tertiary`, `typography`,
+`outline`, `background`, `error`, `success`, `warning`, `info` (échelles 0→950).
 
-## Join the community
+## Ajouter un composant gluestack
 
-Join our community of developers creating universal apps.
+```bash
+npx gluestack-ui@latest add <composant> --use-npm --path src/components/ui
+# ex : npx gluestack-ui@latest add modal select checkbox
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Le code du composant est copié dans `src/components/ui/<composant>/` et reste
+entièrement modifiable.
+
+## Vérifications
+
+```bash
+npx tsc --noEmit        # typecheck
+npx expo export -p web  # bundle/prérendu web (vérifie que tout compile)
+```
+
+## Notes de configuration
+
+- Alias `@/*` → `./src/*` (cohérent entre `tsconfig.json` et `babel.config.js`).
+- Entrée NativeWind : `metro.config.js` → `input: './src/global.css'`.
+- `import '@/global.css'` est déclaré côté types dans `nativewind-env.d.ts`.
