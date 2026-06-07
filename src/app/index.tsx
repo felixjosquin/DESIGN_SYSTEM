@@ -1,33 +1,27 @@
-import { ScrollView } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useColorScheme } from 'nativewind';
-
-import { Badge, BadgeIcon, BadgeText } from '@/components/ui/badge';
-import { Box } from '@/components/ui/box';
-import { Button, ButtonIcon, ButtonText } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Heading } from '@/components/ui/heading';
-import { HStack } from '@/components/ui/hstack';
-import {
-  BellIcon,
-  CheckIcon,
-  Icon,
-  SearchIcon,
-  StarIcon,
-} from '@/components/ui/icon';
-import { Input, InputField, InputIcon, InputSlot } from '@/components/ui/input';
-import { Text } from '@/components/ui/text';
-import { VStack } from '@/components/ui/vstack';
+import { Bell, Search, Star, VectorSquare } from "lucide-react-native";
+import { useColorScheme } from "nativewind";
+import { ScrollView } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Badge, BadgeIcon, BadgeText } from "@/components/ui/badge";
+import { Box } from "@/components/ui/box";
+import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Heading } from "@/components/ui/heading";
+import { HStack } from "@/components/ui/hstack";
+import { Icon } from "@/components/ui/icon";
+import { Input, InputField, InputIcon, InputSlot } from "@/components/ui/input";
+import { Text } from "@/components/ui/text";
+import { VStack } from "@/components/ui/vstack";
 
 const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 const PALETTES = [
-  'primary',
-  'secondary',
-  'tertiary',
-  'error',
-  'success',
-  'warning',
-  'info',
+  "primary",
+  "secondary",
+  "tertiary",
+  "error",
+  "success",
+  "warning",
+  "info",
 ] as const;
 
 function Section({
@@ -68,7 +62,11 @@ function Palette({ role }: { role: (typeof PALETTES)[number] }) {
       </Text>
       <HStack space="sm" className="flex-wrap">
         {SHADES.map((shade) => (
-          <Swatch key={shade} token={`bg-${role}-${shade}`} label={`${shade}`} />
+          <Swatch
+            key={shade}
+            token={`bg-${role}-${shade}`}
+            label={`${shade}`}
+          />
         ))}
       </HStack>
     </VStack>
@@ -77,11 +75,11 @@ function Palette({ role }: { role: (typeof PALETTES)[number] }) {
 
 export default function Showcase() {
   const { colorScheme, toggleColorScheme } = useColorScheme();
-  const isDark = colorScheme === 'dark';
+  const isDark = colorScheme === "dark";
 
   return (
     <Box className="flex-1 bg-background-0">
-      <SafeAreaView style={{ flex: 1 }} edges={['top']}>
+      <SafeAreaView style={{ flex: 1 }} edges={["top"]}>
         <ScrollView
           contentContainerStyle={{ padding: 20, paddingBottom: 48, gap: 32 }}
         >
@@ -95,8 +93,13 @@ export default function Showcase() {
                 Basé sur gluestack-ui · brand Corail/Rose
               </Text>
             </VStack>
-            <Button variant="outline" action="secondary" size="sm" onPress={toggleColorScheme}>
-              <ButtonText>{isDark ? 'Light' : 'Dark'}</ButtonText>
+            <Button
+              variant="outline"
+              action="secondary"
+              size="sm"
+              onPress={toggleColorScheme}
+            >
+              <ButtonText>{isDark ? "Light" : "Dark"}</ButtonText>
             </Button>
           </HStack>
 
@@ -161,7 +164,7 @@ export default function Showcase() {
                   <ButtonText>Link</ButtonText>
                 </Button>
                 <Button action="primary">
-                  <ButtonIcon as={StarIcon} className="mr-1" />
+                  <ButtonIcon as={Star} className="mr-1" />
                   <ButtonText>Avec icône</ButtonText>
                 </Button>
               </HStack>
@@ -190,7 +193,7 @@ export default function Showcase() {
               </Input>
               <Input variant="rounded">
                 <InputSlot className="pl-3">
-                  <InputIcon as={SearchIcon} />
+                  <InputIcon as={Search} />
                 </InputSlot>
                 <InputField placeholder="Rechercher…" />
               </Input>
@@ -199,13 +202,15 @@ export default function Showcase() {
               </Input>
             </VStack>
           </Section>
+          {/* Icons */}
+          <Icon as={VectorSquare} />
 
           {/* Badges */}
           <Section title="Badges">
             <HStack space="sm" className="flex-wrap items-center">
               <Badge action="success">
                 <BadgeText>Success</BadgeText>
-                <BadgeIcon as={CheckIcon} className="ml-1" />
+                <BadgeIcon as={VectorSquare} className="ml-1" />
               </Badge>
               <Badge action="warning">
                 <BadgeText>Warning</BadgeText>
@@ -219,10 +224,10 @@ export default function Showcase() {
               <Badge action="muted" variant="outline">
                 <BadgeText>Muted</BadgeText>
               </Badge>
-              {/* Badge de marque (override via tokens primary) */}
+              {/* Badge de marque (couleur primary) */}
               <Badge className="bg-primary-500">
+                <BadgeIcon as={Star} className="ml-1 text-typography-0" />
                 <BadgeText className="text-typography-0">Brand</BadgeText>
-                <BadgeIcon as={StarIcon} className="ml-1 text-typography-0" />
               </Badge>
             </HStack>
           </Section>
@@ -233,7 +238,7 @@ export default function Showcase() {
               <Card variant="elevated" className="bg-background-50">
                 <VStack space="sm">
                   <HStack space="sm" className="items-center">
-                    <Icon as={BellIcon} className="text-primary-600" />
+                    <Icon as={Bell} className="text-primary-600" />
                     <Heading size="md" className="text-typography-900">
                       Carte elevated
                     </Heading>
