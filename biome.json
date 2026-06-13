@@ -14,8 +14,7 @@
       "!**/android",
       "!**/ios",
       "!**/scripts",
-      "!**/expo-env.d.ts",
-      "!**/src/components/ui"
+      "!**/expo-env.d.ts"
     ]
   },
   "formatter": {

@@ -1,16 +1,26 @@
-import { palettes } from "@/design-system/tokens"
-import type { ChartColorRole } from "./types"
+import { COLORS_THEME } from "@/design-system";
+import type { ChartColorRole } from "./types";
 
 const CHART_COLOR_ROLES: ChartColorRole[] = [
-  "primary", "secondary", "tertiary", "error", "success", "warning", "info",
-]
+  "primary",
+  "secondary",
+  "tertiary",
+  "error",
+  "success",
+  "warning",
+  "info",
+];
 
 export const DEFAULT_SERIES_COLORS: ChartColorRole[] = [
-  "primary", "tertiary", "info", "success", "warning",
-]
+  "primary",
+  "tertiary",
+  "info",
+  "success",
+  "warning",
+];
 
 function isChartColorRole(color: string): color is ChartColorRole {
-  return (CHART_COLOR_ROLES as string[]).includes(color)
+  return (CHART_COLOR_ROLES as string[]).includes(color);
 }
 
 export function resolveColor(
@@ -22,12 +32,11 @@ export function resolveColor(
     color ??
     (fallbackIndex !== undefined
       ? DEFAULT_SERIES_COLORS[fallbackIndex % DEFAULT_SERIES_COLORS.length]
-      : "primary")
+      : "primary");
 
   if (isChartColorRole(resolved)) {
-    const shade = colorScheme === "dark" ? 400 : 500
-    return palettes[resolved][shade]
+    return COLORS_THEME[colorScheme][resolved][500];
   }
 
-  return resolved
+  return resolved;
 }
