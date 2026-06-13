@@ -25,12 +25,10 @@ const buildColorDefinitionVar = (
 const buildPaletteColorsVars = (
   palette: ColorPalette,
 ): Record<string, string> =>
-  typedObjectEntries(palette).reduce(
-    (acc, [colorRole, colors]) => ({
-      ...acc,
-      ...buildColorDefinitionVar(colorRole, colors),
-    }),
-    {},
+  Object.fromEntries(
+    typedObjectEntries(palette).flatMap(([colorRole, colors]) =>
+      Object.entries(buildColorDefinitionVar(colorRole, colors)),
+    ),
   );
 
 export const config = {
