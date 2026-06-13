@@ -2,9 +2,9 @@ import { PrimitiveIcon, UIIcon } from "@gluestack-ui/core/icon/creator";
 import { createInput } from "@gluestack-ui/core/input/creator";
 import type { VariantProps } from "@gluestack-ui/utils/nativewind-utils";
 import {
-	tva,
-	useStyleContext,
-	withStyleContext,
+  tva,
+  useStyleContext,
+  withStyleContext,
 } from "@gluestack-ui/utils/nativewind-utils";
 import { cssInterop } from "nativewind";
 import React from "react";
@@ -33,7 +33,7 @@ cssInterop(PrimitiveIcon, {
 });
 
 const inputStyle = tva({
-  base: "border-background-300 flex-row overflow-hidden content-center data-[hover=true]:border-outline-400 data-[focus=true]:border-primary-700 data-[focus=true]:hover:border-primary-700 data-[disabled=true]:opacity-40 data-[disabled=true]:hover:border-background-300 items-center",
+  base: "flex-row content-center items-center overflow-hidden border-background-300 data-[focus=true]:border-primary-700 data-[hover=true]:border-outline-400 data-[disabled=true]:opacity-40 data-[disabled=true]:hover:border-background-300 data-[focus=true]:hover:border-primary-700",
 
   variants: {
     size: {
@@ -45,19 +45,19 @@ const inputStyle = tva({
 
     variant: {
       underlined:
-        "rounded-none border-b data-[invalid=true]:border-b-2 data-[invalid=true]:border-error-700 data-[invalid=true]:hover:border-error-700 data-[invalid=true]:data-[focus=true]:border-error-700 data-[invalid=true]:data-[focus=true]:hover:border-error-700 data-[invalid=true]:data-[disabled=true]:hover:border-error-700",
+        "rounded-none border-b data-[invalid=true]:data-[focus=true]:border-error-700 data-[invalid=true]:border-error-700 data-[invalid=true]:border-b-2 data-[invalid=true]:data-[disabled=true]:hover:border-error-700 data-[invalid=true]:data-[focus=true]:hover:border-error-700 data-[invalid=true]:hover:border-error-700",
 
       outline:
-        "rounded border data-[invalid=true]:border-error-700 data-[invalid=true]:hover:border-error-700 data-[invalid=true]:data-[focus=true]:border-error-700 data-[invalid=true]:data-[focus=true]:hover:border-error-700 data-[invalid=true]:data-[disabled=true]:hover:border-error-700",
+        "rounded border data-[invalid=true]:data-[focus=true]:border-error-700 data-[invalid=true]:border-error-700 data-[invalid=true]:data-[disabled=true]:hover:border-error-700 data-[invalid=true]:data-[focus=true]:hover:border-error-700 data-[invalid=true]:hover:border-error-700",
 
       rounded:
-        "rounded-full border data-[invalid=true]:border-error-700 data-[invalid=true]:hover:border-error-700 data-[invalid=true]:data-[focus=true]:border-error-700 data-[invalid=true]:data-[focus=true]:hover:border-error-700 data-[invalid=true]:data-[disabled=true]:hover:border-error-700",
+        "rounded-full border data-[invalid=true]:data-[focus=true]:border-error-700 data-[invalid=true]:border-error-700 data-[invalid=true]:data-[disabled=true]:hover:border-error-700 data-[invalid=true]:data-[focus=true]:hover:border-error-700 data-[invalid=true]:hover:border-error-700",
     },
   },
 });
 
 const inputIconStyle = tva({
-  base: "justify-center items-center text-typography-400 fill-none",
+  base: "items-center justify-center fill-none text-typography-400",
   parentVariants: {
     size: {
       "2xs": "h-3 w-3",
@@ -71,11 +71,11 @@ const inputIconStyle = tva({
 });
 
 const inputSlotStyle = tva({
-  base: "justify-center items-center",
+  base: "items-center justify-center",
 });
 
 const inputFieldStyle = tva({
-  base: "flex-1 text-typography-900 py-0 px-3 placeholder:text-typography-500 h-full ios:leading-[0px]",
+  base: "h-full flex-1 px-3 py-0 text-typography-900 ios:leading-[0px] placeholder:text-typography-500",
 
   parentVariants: {
     variant: {
@@ -85,7 +85,7 @@ const inputFieldStyle = tva({
     },
 
     size: {
-      "2xs":     "text-2xs",
+      "2xs": "text-2xs",
       xs: "text-xs",
       sm: "text-sm",
       md: "text-base",

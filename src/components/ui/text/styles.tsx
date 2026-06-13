@@ -1,7 +1,7 @@
 import { tva } from "@gluestack-ui/utils/nativewind-utils";
 
 export const textStyle = tva({
-  base: "text-typography-700 font-body",
+  base: "font-body text-typography-700",
 
   variants: {
     isTruncated: {

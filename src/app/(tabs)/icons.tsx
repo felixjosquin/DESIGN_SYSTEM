@@ -196,7 +196,7 @@ export default function IconsScreen() {
                       className={
                         isActive
                           ? "text-center text-primary-600"
-                          : "text-typography-400 text-center"
+                          : "text-center text-typography-400"
                       }
                       numberOfLines={1}
                     >

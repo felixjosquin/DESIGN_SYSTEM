@@ -1,5 +1,5 @@
-import { tva } from '@gluestack-ui/utils/nativewind-utils';
+import { tva } from "@gluestack-ui/utils/nativewind-utils";
 
 export const centerStyle = tva({
-  base: 'justify-center items-center',
+  base: "items-center justify-center",
 });

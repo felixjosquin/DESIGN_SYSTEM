@@ -1,21 +1,20 @@
-import React from "react"
-import { View, Text, StyleSheet } from "react-native"
-import type { LegendPosition } from "./types"
+import { StyleSheet, Text, View } from "react-native";
+import type { LegendPosition } from "./types";
 
 type LegendEntry = {
-  label: string
-  color: string
-}
+  label: string;
+  color: string;
+};
 
 type LegendProps = {
-  entries: LegendEntry[]
-  position: LegendPosition
-}
+  entries: LegendEntry[];
+  position: LegendPosition;
+};
 
 export function Legend({ entries, position }: LegendProps) {
-  if (position === "none") return null
+  if (position === "none") return null;
 
-  const isColumn = position === "left"
+  const isColumn = position === "left";
 
   return (
     <View style={[styles.container, isColumn ? styles.column : styles.row]}>
@@ -26,7 +25,7 @@ export function Legend({ entries, position }: LegendProps) {
         </View>
       ))}
     </View>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
@@ -57,4 +56,4 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: "#737373",
   },
-})
+});
