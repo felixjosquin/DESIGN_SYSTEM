@@ -10,25 +10,13 @@ import {
 import { useColorScheme } from "nativewind";
 import { Platform, Pressable } from "react-native";
 import { Icon } from "@/components/ui/icon";
-import { COLORS_THEME } from "@/design-system";
-
-const useTheme = () => {
-  const { colorScheme } = useColorScheme();
-
-  return colorScheme ?? "light";
-};
-
-const useThemeColors = () => {
-  const theme = useTheme();
-
-  return COLORS_THEME[theme];
-};
+import { useColorTheme } from "@/hooks/useColorTheme";
+import { useTheme } from "@/hooks/useTheme";
 
 export default function TabsLayout() {
   const { toggleColorScheme } = useColorScheme();
   const theme = useTheme();
-
-  const { background, typography, outline, primary } = useThemeColors();
+  const { background, typography, outline, primary } = useColorTheme();
 
   return (
     <Tabs
