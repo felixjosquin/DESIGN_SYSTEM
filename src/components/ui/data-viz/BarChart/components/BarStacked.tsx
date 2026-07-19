@@ -4,14 +4,10 @@ import {
   type StackedBarOptionsFn,
   useStackedBarPaths,
 } from "victory-native";
-import type {
-  InputFields,
-  NumericalFields,
-  PathAnimationConfig,
-} from "../types";
-import { Bar } from "./components/Bar";
-import { ROUNDED_CORNER } from "./constant";
-import type { BarChartProps } from "./types";
+import type { NumericalFields, PathAnimationConfig } from "../../types";
+import { ROUNDED_CORNER } from "../constant";
+import type { BarConfig } from "../types";
+import { Bar } from "./Bar";
 
 const barOptions: StackedBarOptionsFn = ({ isBottom, isTop }) => {
   if (isTop) {
@@ -36,25 +32,23 @@ const barOptions: StackedBarOptionsFn = ({ isBottom, isTop }) => {
 
 type Props<
   RawData extends Record<string, unknown>,
-  XK extends keyof InputFields<RawData>,
   YK extends keyof NumericalFields<RawData>,
 > = {
   points: Record<YK, PointsArray>;
   chartBounds: ChartBounds;
-  yBar: BarChartProps<RawData, XK, YK>["yBar"];
+  yBar: BarConfig<RawData, YK>[];
   animate: PathAnimationConfig | undefined;
 };
 
 export const BarsStacked = <
   RawData extends Record<string, unknown>,
-  XK extends keyof InputFields<RawData>,
   YK extends keyof NumericalFields<RawData>,
 >({
   points,
   chartBounds,
   yBar,
   animate,
-}: Props<RawData, XK, YK>) => {
+}: Props<RawData, YK>) => {
   const dataPoints = yBar.map((y) => points[y.yKey]);
   const barDashes = yBar.map((y) => y.dotted);
 
@@ -67,16 +61,12 @@ export const BarsStacked = <
     barOptions,
   });
 
-  return (
-    <>
-      {paths.map((path) => (
-        <Bar
-          key={path.key}
-          path={path}
-          isDash={barDashes[Number(path.key[0])]}
-          animate={animate}
-        />
-      ))}
-    </>
-  );
+  return paths.map((path) => (
+    <Bar
+      key={path.key}
+      path={path}
+      isDash={barDashes[Number(path.key[0])]}
+      animate={animate}
+    />
+  ));
 };

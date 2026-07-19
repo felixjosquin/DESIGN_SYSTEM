@@ -22,6 +22,7 @@ export type FontWeight = (typeof FONT_WEIGHT)[number];
 export type ColorDefinition = Record<Shade, string>;
 export type BackgroundSColors = Record<BackgroundVariantShades | Shade, string>;
 export type IndicatorsColors = Record<IndicatorColors, string>;
+export type ChartColor = string[];
 export type ColorPalette = Record<
   Exclude<ColorRole, "indicator" | "background">,
   ColorDefinition

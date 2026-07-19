@@ -23,7 +23,7 @@ export const Bar = ({ path, isDash, animate }: Props) => (
       path={path.path}
       style="fill"
       color={path.color}
-      opacity={isDash ? 0.2 : 0.4}
+      opacity={isDash ? 0.4 : 0.7}
       animate={animate}
     />
   </>

@@ -1,5 +1,6 @@
 import type {
   BackgroundSColors,
+  ChartColor,
   ColorDefinition,
   IndicatorsColors,
   ThemeVariant,
@@ -183,3 +184,5 @@ export const indicatorColors: ThemeVariant<IndicatorsColors> = {
     primary: "#F7F7F7",
   },
 };
+
+export const chartColor: ChartColor = ["#ED3747", "#BA616C", "#B21D7A"];

@@ -1,3 +1,5 @@
+import Color from "color";
+
 export const typedObjectKeys = <T extends Record<PropertyKey, unknown>>(
   obj: T,
 ): Array<keyof T> => Object.keys(obj);
@@ -15,3 +17,5 @@ export const objectFromKeys = <K extends PropertyKey, V>(
   iterate: (k: K, index: number) => V,
 ): Record<K, V> =>
   typedObjectFromEntries(keys.map((k, index) => [k, iterate(k, index)]));
+
+export const toDarkMode = (color: string) => Color(color).lighten(0.5).hex();
